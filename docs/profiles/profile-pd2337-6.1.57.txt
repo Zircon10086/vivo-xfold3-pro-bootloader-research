@@ -1,0 +1,23 @@
+# PD2337B OS4 14.0.18.7 / 6.1.57-android14-11-maybe-dirty
+# Derived from boot.img kallsyms + 6.1.128 profile geometry (6.1 family).
+worker_link=0xffffffc008c1a7a4
+kaslr_idx=2288
+dev_evbit=40
+dev_swbit=200
+dev_sw=464
+dev_num_vals=1528
+dev_max_vals=1532
+dev_vals=1536
+cred_req=184
+blob_req_min=24
+blob_req_max=32
+avc_req=72
+cred_site_low21=0
+blob_site_low21=0
+avc_site_low21=0
+cred_euid_off=0x10
+cred_cap1=0x36
+cred_cap2=0x3a
+cred_cap3=0x3e
+cred_fsuid_off=0x1c
+min_pairs=1

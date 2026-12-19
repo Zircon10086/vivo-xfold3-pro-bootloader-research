@@ -1,0 +1,46 @@
+# 本地产物 / 敏感数据 / 第三方利用代码（不进入版本库）
+device_dump/
+archive/
+third_party/
+vivo_unlock_NekoYuzu/
+vivo_unlock_NekoYuzu.zip
+rom/
+out/
+logs/
+devlog/
+research-artifacts/
+local-lab/
+
+# 二进制与镜像
+*.img
+*.bin
+*.zip
+*.rar
+*.apk
+*.efi
+*.jks
+*.keystore
+payload.bin
+payload_properties.txt
+
+# 不公开到开源分支的利用/写设备脚本（仅本机 master 保留）
+scripts/stage.py
+scripts/gen_stage_variant.py
+scripts/run-99491-readonly.ps1
+scripts/raw_fastboot.py
+scripts/raw_fastboot_adb.ps1
+scripts/raw_fastboot_adbwinapi.py
+scripts/raw_fastboot_adbwinapi_x86.cs
+scripts/raw_fastboot_win.py
+scripts/set_gpu_cmdline.py
+scripts/abl_unlock_payload.py
+
+# 日志与临时文件
+*.log
+*.pyc
+__pycache__/
+.DS_Store
+Thumbs.db
+
+# 工具缓存
+.cache/
