@@ -7,7 +7,7 @@
 
 ## 状态
 
-- **当前（2026-12-19，项目归档）**：工作系统为 **OriginOS 7 `17.3.9.2`**（Android 17，内核 6.1.172，slot a，green/locked/enforcing）。产物（`vbmeta_A` / `vbmeta_B` / `init_boot_patched_resigned` / `avb_custom_key.bin`）经 5 个子代理独立复核 + 模拟演练，**离线 AVB 结构/签名/hash 验证全部通过**，手机端哈希一致；但静态复核发现 **OS7 ABL 的 `ValidateVbmetaPublicKey`/`ValidatePartitionPublicKey` 只信任硬编码 OEM 公钥**，devinfo 的 custom key 不参与公钥信任判定（只流向警告屏文案），且 `flags=1 → veritymode=disabled` 被 vivoroot 门控——**Yellow 路线（方案 A/B）会被判不受信任 → 锁态 RED**。后续方向 1（cmdline 注入 `veritymode=disabled`）实测也失败（OS7 解析器只接受 `键=单字符值`）；方向 3 已确认无其它 custom-key 消费路径。**项目判定当前不可行并归档**，详见 [`docs/57`](docs/57-independent-audit-and-dryrun.md)、[`docs/58`](docs/58-persistent-root-route-retrospective.md)。OS4/OS5/OS6 的全部产物已封存到 [`archive/`](archive/README.md)，**仅供比对，不可上机**。
+- **当前（2026-12-19，项目归档）**：工作系统为 **OriginOS 7 `17.3.9.2`**（Android 17，内核 6.1.172，slot a，green/locked/enforcing）。产物（`vbmeta_A` / `vbmeta_B` / `init_boot_patched_resigned` / `avb_custom_key.bin`）经 5 个子代理独立复核 + 模拟演练，**离线 AVB 结构/签名/hash 验证全部通过**，手机端哈希一致；但静态复核发现 **OS7 ABL 的 `ValidateVbmetaPublicKey`/`ValidatePartitionPublicKey` 只信任硬编码 OEM 公钥**，devinfo 的 custom key 不参与公钥信任判定（只流向警告屏文案），且 `flags=1 → veritymode=disabled` 被 vivoroot 门控——**Yellow 路线（方案 A/B）会被判不受信任 → 锁态 RED**。后续方向 1（cmdline 注入 `veritymode=disabled`）实测也失败（OS7 解析器只接受 `键=单字符值`）；方向 3 已确认无其它 custom-key 消费路径。**项目判定当前不可行并归档**，详见 [`docs/57`](docs/57-independent-audit-and-dryrun.md)、[`docs/58`](docs/58-persistent-root-route-retrospective.md)。OS4/OS5/OS6 的全部产物已封存在本机 `archive/`（不随本仓库发布），**仅供比对，不可上机**。
 - **历史（2026-12-17）**：最终目标为**实现跨正常重启保持的稳定 root 能力**；当前通过 **Yellow** 路线实现（变更见 [`docs/53`](docs/53-goal-change-20261217.md)）。OS6 离线复审 [`docs/54`](docs/54-yellow-feasibility-recheck.md) 的 ABL 地址已过时，但机制结论在 OS7 上复核后仍成立。售后后严格五步路线见 [`docs/52`](docs/52-post-service-strict-route.md)。下文历史结论按文档时间阅读。
 - **devinfo 路线：证伪**。6.1 ABL 在启动决策中增加了 RSA 解锁鉴权，仅改 `devinfo[0x0d]/[0x0e]` 会被 `device is unlock,do not allow boot!` 拒绝并回退 fastboot。
 - **efisp / UEFI 变量库路线：结论分开记录**。① `efisp` 在本机 GPT 72 个分区中不存在，该分区依赖路线没有落点；② 旧 `BootNext` 实验的设备路径节点类型写错，原结果不足以完整判定变量库路线，修正后的复测仍待设备回连。
@@ -65,7 +65,7 @@
 | [`docs/56-os7-handoff-stage1.md`](docs/56-os7-handoff-stage1.md) | **OS7 yellow 交接与阶段 1 进行中状态（2026-12-19）**：已完成产物哈希、阶段 1–5 修正版流程（删除解锁态启动验证、回锁统一 lock_vivo、修正 vbmeta_B 链公钥） |
 | [`docs/57-independent-audit-and-dryrun.md`](docs/57-independent-audit-and-dryrun.md) | **OS7 yellow 独立复核与离线演练（2026-12-19）**：5 个子代理分别复核产物/构建/流程/ABL/演练；关键结论：校验回调只信任 OEM 公钥 → 路线判死，产物不上机 |
 | [`docs/58-persistent-root-route-retrospective.md`](docs/58-persistent-root-route-retrospective.md) | **持久化 root 路线全景与阻碍点复核（2026-12-19）**：orange 解锁→AVB 篡改→yellow 全路线、31 条阻碍点逐条复核、yellow 剩余触达方式（唯一理论出口=ABL 运行时漏洞） |
-| [`archive/README.md`](archive/README.md) | **历史参考文件索引**：OS4/OS5/OS6 镜像、dump、构建产物的封存说明与使用规则 |
+| `archive/`（本地封存，不随仓库发布） | **历史参考文件索引**：OS4/OS5/OS6 镜像、dump、构建产物的封存说明与使用规则（本地 `archive/README.md`） |
 | [`SECURITY.md`](SECURITY.md) | 漏洞披露与安全研究约定 |
 
 ## 范围与合规
